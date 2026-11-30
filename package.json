@@ -1,0 +1,11 @@
+{
+  "name": "medicine-reminder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.90.0" }
+}

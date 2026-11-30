@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, sans-serif;
+  background: #f0f5f2;
+  color: #162923;
+  --green: #23614d;
+  --deep: #173d36;
+  --line: #d8e4de;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.top { background: var(--deep); color: white; display: flex; justify-content: space-between; align-items: center; padding: 14px max(20px, calc((100vw - 1100px) / 2)); }
+.brand { color: white; text-decoration: none; white-space: nowrap; font-weight: 750; font-size: 1.15rem; }
+.brand span { color: var(--deep); background: #b9e9cc; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; margin-right: 7px; }
+main { max-width: 1140px; margin: auto; padding: 30px 20px 55px; }
+.hero { background: #d7ecdf; border: 1px solid #c7e0d3; border-radius: 22px; padding: clamp(22px, 6vw, 54px); }
+.kicker { margin: 0 0 6px; color: #235241; letter-spacing: .13em; font-size: .88rem; font-weight: 750; }
+h1 { font-size: clamp(2rem, 6vw, 3.7rem); letter-spacing: -.06em; line-height: 1.04; margin: 0; }
+h2, h3 { margin: 0; line-height: 1.2; }
+h2 { font-size: 1.35rem; }
+p { margin: 9px 0; }
+.hero p:last-child { max-width: 55ch; }
+.panel { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-bottom: 14px; scroll-margin-top: 15px; }
+.section-title, .actions, .sections { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.section-title { justify-content: space-between; margin-bottom: 12px; }
+.sections { margin: 18px 0; }
+.sections a { color: var(--deep); background: white; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; text-decoration: none; }
+.metrics, .fields, .pair-panels { display: grid; gap: 14px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.metrics { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 14px; }
+.metrics div { background: white; border: 1px solid var(--line); border-radius: 12px; display: grid; align-content: start; padding: 14px; }
+.metrics strong { font-size: 1.7rem; color: var(--green); }
+.metrics span, .meta { color: #455d55; font-size: .92rem; }
+button { appearance: none; cursor: pointer; border: 1px solid transparent; background: var(--green); color: white; padding: 9px 14px; min-height: 44px; border-radius: 8px; font: inherit; font-weight: 650; }
+button:hover { filter: brightness(.9); }
+button:disabled { opacity: .5; cursor: default; }
+.quiet { color: var(--deep); background: #e9f3ed; border-color: #d5e6da; }
+.danger { color: #7d2322; background: #fff0ee; border-color: #f3d7d3; }
+label { display: grid; gap: 4px; font-weight: 600; }
+input, select { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #adc1b6; border-radius: 8px; color: inherit; background: white; font: inherit; }
+#day { max-width: 185px; }
+#weekdays { display: flex; flex-wrap: wrap; gap: 10px; }
+#weekdays label { display: inline-flex; align-items: center; gap: 5px; }
+#weekdays input { width: 20px; min-height: 24px; }
+form, #share { display: grid; gap: 12px; margin-top: 16px; }
+form > button, #share > button { justify-self: start; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; }
+.list { display: grid; gap: 8px; margin-top: 12px; }
+.row { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.row p { margin: 3px 0 7px; }
+.badge { display: inline-block; border-radius: 6px; background: #e8f2ec; padding: 2px 7px; font-weight: 700; font-size: .88rem; }
+.badge.late { background: #ffead4; color: #6e380b; }
+.reference { font: 700 1.4rem ui-monospace, monospace; letter-spacing: .08em; }
+#status:not(:empty) { background: white; border-left: 4px solid #4f8773; padding: 10px 13px; margin: 12px 0; }
+#status.error, #dose-error { color: #8f2924; }
+summary { cursor: pointer; font-weight: 700; }
+dialog { width: min(500px, calc(100% - 32px)); padding: 20px; border: 1px solid var(--line); border-radius: 16px; }
+dialog form { margin: 0; }
+dialog::backdrop { background: #132d28aa; }
+:focus-visible { outline: 3px solid #9c620b; outline-offset: 2px; }
+@media (max-width: 650px) {
+  .pair-panels, .fields { grid-template-columns: 1fr; }
+  .metrics { gap: 6px; }
+  .metrics div { padding: 8px; }
+  .panel { padding: 16px; }
+}

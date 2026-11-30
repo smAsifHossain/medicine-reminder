@@ -1,0 +1,51 @@
+name: Publish signed Android APK
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to build and publish
+        required: true
+      origin:
+        description: Deployed HTTPS Med Check origin
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build and sign
+        env:
+          MED_ORIGIN: ${{ inputs.origin }}
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          : "${KEYSTORE:?Set the release signing secrets in the repository}"
+          file="$RUNNER_TEMP/medcheck.jks"
+          trap 'rm -f "$file"' EXIT
+          printf '%s' "$KEYSTORE" | base64 --decode > "$file"
+          gradle --no-daemon -p android assembleRelease "-PmedcheckOrigin=$MED_ORIGIN"
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$signer" sign --ks "$file" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out med-check.apk android/app/build/outputs/apk/release/app-release-unsigned.apk
+          "$signer" verify med-check.apk
+          sha256sum med-check.apk > med-check.apk.sha256
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: gh release create "$RELEASE_TAG" med-check.apk med-check.apk.sha256 --verify-tag --generate-notes

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#173d36">
+  <title>Med Check | Medication reminders and guardian alerts</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top"><a class="brand" href="/"><span aria-hidden="true">+</span> Med Check</a>
+    <button id="logout" class="quiet" hidden>Sign out</button></header>
+  <main>
+    <section class="hero">
+      <p class="kicker">MEDICATION &amp; CARE</p>
+      <h1 id="headline">Your medication schedule</h1>
+      <p>See which doses are due, record what you took, and connect a guardian for check-ins.</p>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="signin" class="panel">
+      <h2>Sign in or create an account</h2>
+      <p>Use the same Google account on web and Android. Guardians should use the email address on their invitation.</p>
+      <button id="google" disabled>Continue with Google</button>
+    </section>
+    <section id="pairing" class="panel" hidden>
+      <h2>Connect your Android device</h2>
+      <p>Confirm that the reference below matches the one shown on your phone.</p>
+      <p id="pair-reference" class="reference"></p>
+      <button id="approve">Connect device</button>
+    </section>
+    <section id="invitation" class="panel" hidden>
+      <h2>Accept a guardian invitation</h2>
+      <p>This links your signed-in account to the patient who invited you.</p>
+      <button id="accept">Accept invitation</button>
+    </section>
+    <div id="dashboard" hidden>
+      <nav class="sections" aria-label="Dashboard">
+        <a href="#timeline">Doses</a><a href="#schedules">Schedules</a><a href="#care">Guardians</a><a href="#inbox">Alert inbox</a>
+      </nav>
+      <div class="metrics" aria-label="Dose summary">
+        <div><strong id="due-count">0</strong><span>Due today</span></div>
+        <div><strong id="taken-count">0</strong><span>Reported taken today</span></div>
+        <div><strong id="alerts-count">0</strong><span>Open guardian alerts</span></div>
+      </div>
+      <section id="timeline" class="panel">
+        <div class="section-title"><h2>Dose timeline</h2><button id="refresh" class="quiet">Refresh</button></div>
+        <label>Date <input id="day" type="date"></label>
+        <div id="doses" class="list"></div>
+      </section>
+      <section id="schedules" class="panel">
+        <div class="section-title"><h2>Medication schedules</h2><button id="new-schedule">Add schedule</button></div>
+        <div id="plans" class="list"></div>
+        <form id="schedule-form" hidden>
+          <h3 id="form-title">Add a schedule</h3>
+          <div class="fields">
+            <label>Medicine name <input name="name" maxlength="100" required></label>
+            <label>Strength on the label <input name="strength" maxlength="60" required></label>
+            <label>Prescribed amount <input name="amount" inputmode="decimal" maxlength="12" required></label>
+            <label>Unit, such as tablet or mL <input name="unit" maxlength="40" required></label>
+            <label>Times (24-hour, comma-separated) <input name="times" placeholder="08:00, 20:00" required></label>
+            <label>Schedule time zone <input name="zone" maxlength="80" required></label>
+            <label>Start date <input name="start" type="date" required></label>
+            <label>End date (optional) <input name="end" type="date"></label>
+            <label>Minutes before guardian alert <input name="grace" type="number" min="5" max="240" required></label>
+          </div>
+          <fieldset><legend>Days of the week</legend><div id="weekdays"></div></fieldset>
+          <div class="actions"><button type="submit">Save schedule</button><button id="cancel-form" class="quiet" type="button">Cancel</button></div>
+        </form>
+      </section>
+      <div class="pair-panels">
+        <section id="care" class="panel">
+          <h2>Guardians</h2>
+          <p>Invite someone you trust to receive alerts and check in with you.</p>
+          <div id="guardians" class="list"></div>
+          <form id="invite-form">
+            <label>Guardian’s Google email <input name="email" type="email" required></label>
+            <button type="submit">Create invitation</button>
+          </form>
+          <div id="share" hidden>
+            <label>Share this link privately <input id="invite-url" readonly></label>
+            <button id="copy" class="quiet">Copy link</button>
+          </div>
+        </section>
+        <section id="inbox" class="panel">
+          <h2>Guardian alert inbox</h2>
+          <p id="push-state"></p>
+          <p id="patients"></p>
+          <button id="test-alert" class="quiet">Queue a test alert</button>
+          <div id="alerts" class="list"></div>
+        </section>
+      </div>
+      <details class="panel account"><summary>Account settings</summary>
+        <p id="account-label"></p><button id="delete-account" class="danger">Delete account and data</button>
+      </details>
+    </div>
+  </main>
+  <dialog id="dose-dialog">
+    <form id="dose-form">
+      <h2 id="dose-dialog-title">Record dose</h2>
+      <p id="dose-dialog-detail"></p>
+      <label>What happened?
+        <select name="state"><option value="taken">Taken</option><option value="skipped">Skipped</option></select>
+      </label>
+      <label id="amount-field">Amount taken <input name="amount" inputmode="decimal" maxlength="12" required></label>
+      <label>Reported intake or skip time <input name="reported" type="datetime-local" required></label>
+      <p id="dose-error" role="alert"></p>
+      <div class="actions"><button type="submit">Save report</button><button id="close-dialog" type="button" class="quiet">Cancel</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,17 @@
+node_modules/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+*.jks
+*.keystore
+local.properties
+.gradle/
+build/
+.idea/
+google-services.json
+*.apk
+*.aab
+.release-private/
+.wrangler-log*
+.env*
+!.env.example

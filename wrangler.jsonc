@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "medicine-reminder",
+  "main": "server/index.js",
+  "compatibility_date": "2026-11-30",
+  "assets": { "directory": "./web", "run_worker_first": ["/api/*"] },
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "medicine-reminder", "database_id": "44f4ca90-47d1-4cb8-af44-be817be9bfd6" }],
+  "vars": { "PUBLIC_ORIGIN": "", "FIREBASE_WEB_CONFIG": "{}", "PILOT_CAPACITY": "20" }
+}
