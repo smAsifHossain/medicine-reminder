@@ -1,6 +1,7 @@
 package org.medcheck.reminder
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.NotificationManager
 import android.content.Intent
 import android.net.Uri
@@ -72,6 +73,8 @@ class MainActivity : ComponentActivity() {
     private var privateSpeech by mutableStateOf(true)
     private var pushEnabled by mutableStateOf(false)
 
+    // This activity uses Compose directly and has no Fragment dependency.
+    @SuppressLint("InvalidFragmentVersionForActivityResult")
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         readLocal()
         if (it) refresh()
