@@ -374,9 +374,9 @@ class MainActivity : ComponentActivity() {
                 Text("Patient alarms", style = MaterialTheme.typography.titleMedium)
                 Setting("Schedule alarms on this phone", alarmEnabled) {
                     store.alarms = it
-                    if (it) Alarms.update(this, reset = true) else {
-                        Alarms.clear(this)
-                        stopService(Intent(this, SpeechAlarmService::class.java))
+                    if (it) Alarms.update(this@MainActivity, reset = true) else {
+                        Alarms.clear(this@MainActivity)
+                        stopService(Intent(this@MainActivity, SpeechAlarmService::class.java))
                     }
                     readLocal()
                 }
